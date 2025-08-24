@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Alquiler de Lavadoras</title>
+</head>
+<body>
+  <h1>Alquiler de Lavadoras</h1>
+  
+  <script>
+    // Mostrar menú
+    let opcion = parseInt(prompt("Elija una opción:\n1. Lavadora pequeña (3000/hora)\n2. Lavadora grande (4000/hora)"));
+
+    // Preguntar horas
+    let x = parseInt(prompt("¿Cuántas horas desea alquilar la lavadora?"));
+
+    // Variables
+    let y = 0; // valor sin descuento
+    let z = 0; // valor con descuento
+
+    // Calcular costo
+    if (opcion === 1) {
+      y = x * 3000;
+    } else if (opcion === 2) {
+      y = x * 4000;
+    } else {
+      document.write("<h2>Opción inválida</h2>");
+    }
+
+    // Aplicar descuento si es 10 horas o más
+    if (x >= 10) {
+      z = y - (y * 0.03);
+      document.write("<h2>Total con descuento (10 horas o más): $" + z + "</h2>");
+    } else {
+      document.write("<h2>Total a pagar: $" + y + "</h2>");
+    }
+  </script>
+</body>
+</html>
